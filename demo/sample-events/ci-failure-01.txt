@@ -1,0 +1,35 @@
+GitHub Actions workflow run #412 FAILED - repo: acme/widgets, branch: main, commit: 9f3ac21
+
+Job: test (ubuntu-latest)
+Step: Run pytest
+
+============================= test session starts ==============================
+platform linux -- Python 3.12.2, pytest-8.1.1
+collected 41 items
+
+tests/test_cart.py ..F.                                               [  9%]
+tests/test_api.py ............                                        [ 39%]
+
+=================================== FAILURES ===================================
+_________________________ test_cart_total_includes_tax _________________________
+
+    def test_cart_total_includes_tax():
+        cart = Cart()
+        cart.add(SKU_BOOK, qty=2)
+>       assert cart.total() == Decimal("21.60")
+E       AssertionError: assert Decimal('20.00') == Decimal('21.60')
+
+tests/test_cart.py:18: AssertionError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+ModuleNotFoundError: No module named 'yaml'
+
+=========================== short test summary info ============================
+FAILED tests/test_cart.py::test_cart_total_includes_tax
+ERROR: ModuleNotFoundError: No module named 'yaml'
+1 failed, 15 passed, 1 error in 4.21s
+
+Process completed with exit code 1.
